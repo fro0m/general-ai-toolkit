@@ -12,7 +12,7 @@ A product that has a user interface carries a third first-class artifact alongsi
 - product **with** a user interface — three-way: `Product Requirements <-> UI Design Files <-> Source Code (+ tests)`
 - product **without** a user interface — two-way: `Product Requirements <-> Source Code (+ tests)`
 
-The product requirements are written first and remain the origin of truth: neither a UI design nor an implementation may introduce behaviour the requirements do not specify. On divergence, update the requirements first, then bring the other sides back into line. On *unexpected* divergence — the sides disagree and you did not deliberately choose to update the requirements — stop and report the concrete discrepancy rather than silently editing either side.
+A planned change is written into the product requirements first, and neither a UI design nor an implementation may introduce behaviour the requirements do not specify. The running behaviour agrees with them too. On a planned deviation, update the requirements first, then the other sides. On *unapproved* divergence — the sides disagree and no approved change explains it — stop the affected work: no side is correct merely because it exists. Report the concrete discrepancy, let the owner approve the target, then update the requirements and bring the other sides to it.
 
 **Order of work.** Requirements design -> UI design (skipped when the product has no UI) -> implementation of the change and its tests -> verification -> integration into the repository. Each step begins only when the previous one is complete.
 
