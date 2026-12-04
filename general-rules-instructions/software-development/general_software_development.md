@@ -337,7 +337,7 @@ Reuse before you write. Take the first option that fully works, in this order:
 
 When editing existing code:
 - Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
+- Don't refactor things that aren't broken. Where a project's rules require fixing architecture violations in the code you modify or depend on, that fix is part of the task.
 - Match existing style, even if you'd do it differently.
 - If you notice unrelated dead code, mention it - don't delete it.
 
