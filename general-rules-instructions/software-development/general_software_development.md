@@ -116,7 +116,7 @@ end-user-input behavior (that is governed by the product requirements).
 - Clean up temporary or one-time-use files you create during the task; do not leave them behind. Use version control (Git) for history instead of keeping file copies.
 - Ensure all code follows the project's established patterns and conventions
 - **Do not create file backups** (e.g., .bak, .backup, .old files) during development operations - rely on version control for file history and recovery
-- **No Backward Compatibility**: When introducing a new feature to replace an old one, remove the old implementation completely. Do not maintain parallel code paths or deprecated functionality for backward compatibility. Keep only the current, preferred approach to maintain code simplicity and reduce maintenance burden, and always refactor the project to use the current approach throughout the codebase
+- **No Backward Compatibility by default**: When a new feature replaces an old one, remove the old implementation completely and refactor the project to the current approach. Do not maintain parallel code paths or deprecated functionality. The only exception is compatibility the project's own rules require (for example a supported previous API version): keep exactly that, record what retires it, and track its removal as a task.
 - **No Debugging/Testing Methods in Production Code**: Never create debugging, testing, or validation methods in the main project source code. These concerns should be handled by separate unit tests that test only the public API. Keep production code clean and focused solely on business functionality. Prefer fewer unit-level checks over introducing test adapters or hooks to access internals
 
 #### Code Comment Standards
@@ -126,14 +126,14 @@ end-user-input behavior (that is governed by the product requirements).
 - **NO Obvious Code Explanations**: Do not add comments that simply restate what the code does (e.g., `i++; // increment i`)
 - **NO Section Annotations**: Do not annotate code with comment blocks that divide code into sections (e.g., `// === MAIN LOGIC ===`, `// --- Helper Functions ---`)
 - **NO Future planning**: Do not add TODO comments for genuine future improvements
-- **NO Comments Without Request**: Do not add comments to source code unless explicitly requested by the user. Code should be self-documenting through clear naming and structure
+- **NO Comments Without Request**: Do not add comments to source code unless explicitly requested by the user. Code should be self-documenting through clear naming and structure. No request is needed for a concise comment that gives a non-obvious **why** next to the code it explains, or for the `shortcut:` comment below
 
 **Allowed Comments**:
-- Complex business logic explanations that clarify **why** something is done, not **what** is done (only when explicitly requested)
+- Concise explanations of a non-obvious **why** — business logic or a local implementation decision — not of **what** is done (no request needed)
 - Non-obvious algorithm explanations or mathematical formulas (only when explicitly requested)
 - Important warnings about potential side effects or limitations (only when explicitly requested)
 - API documentation for public interfaces (when required by project standards or explicitly requested)
-- A single-line `shortcut: <known limit>, <when to upgrade>` comment recording a consciously accepted limitation in newly written code (the only unsolicited comment allowed)
+- A single-line `shortcut: <known limit>, <when to upgrade>` comment recording a consciously accepted limitation in newly written code (no request needed)
 
 ### 5. Coding Guidelines Integration
 Use all coding guidelines from the `{CodingGuidelinesURLs}` list, which can contain both web URLs and local file paths. The content from these guidelines should be incorporated with the current file content and project requirements.
@@ -157,6 +157,7 @@ Use all coding guidelines from the `{CodingGuidelinesURLs}` list, which can cont
 ### Continuous Verification
 - **Build verification**: Confirm that the project builds successfully after changes
 - **Test execution**: Run all available unit tests and ensure they pass
+- **CI as the merge gate**: where a project's rules make its CI pipeline the merge gate, that pipeline is the evidence for build and tests, and local runs are optional except the checks those rules require
 - **Dependency validation**: Verify that all imports and dependencies are correctly resolved
 - **Integration testing**: Ensure new changes integrate properly with existing codebase
 
@@ -215,6 +216,9 @@ representative defect:
    defect** (not because of an unrelated setup error).
 4. **Restore** the original implementation.
 5. Confirm the test **passes again**.
+
+This is a focused authoring-time check: run only the new or materially changed
+test, never a whole suite.
 
 Where the project has mutation testing configured (see the project's
 `docs/mutation_testing.md`), it automates steps 2–4. For integration and E2E
@@ -303,7 +307,7 @@ Before implementing:
 - State your assumptions explicitly. If uncertain, ask.
 - If multiple interpretations exist, present them - don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+- If something is unclear, stop the work that depends on it. Name what's confusing. Ask (see the global rules on which questions can be batched).
 
 ## 2. Simplicity First
 
